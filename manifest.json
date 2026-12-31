@@ -1,0 +1,9 @@
+{
+  "name": "韓文漢字橋｜用中文思維學韓文",
+  "short_name": "韓文漢字橋",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FBF8F3",
+  "theme_color": "#DC4F42",
+  "lang": "zh-Hant"
+}

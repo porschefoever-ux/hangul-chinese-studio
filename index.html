@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FBF8F3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="韓文漢字橋" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23DC4F42'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='34' font-weight='900' font-family='sans-serif'%3E%ED%95%9C%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.json" />
+  <title>韓文漢字橋｜用中文思維無痛學會韓文字母與單字</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Atmospheric Ambient Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-coral"></div>
+    <div class="orb orb-celadon"></div>
+    <div class="orb orb-indigo"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#hero">
+        <span class="brand-mark" aria-hidden="true">한</span>
+        <span class="brand-text">
+          <strong>韓文漢字橋</strong>
+          <small>中文母語者的 6 步韓文捷徑</small>
+        </span>
+      </a>
+
+      <nav class="step-nav" aria-label="學習步驟導覽">
+        <a href="#stage-1" class="nav-pill" data-stage="1"><span>01</span> 破冰</a>
+        <a href="#stage-2" class="nav-pill" data-stage="2"><span>02</span> 母音</a>
+        <a href="#stage-3" class="nav-pill" data-stage="3"><span>03</span> 子音</a>
+        <a href="#stage-4" class="nav-pill" data-stage="4"><span>04</span> 拼字與尾音</a>
+        <a href="#stage-5" class="nav-pill" data-stage="5"><span>05</span> 中文記韓文</a>
+        <a href="#stage-6" class="nav-pill" data-stage="6"><span>06</span> 實戰測驗</a>
+      </nav>
+
+      <div class="topbar-controls">
+        <button id="speedToggle" class="speed-btn" type="button" title="切換韓語發音速度">
+          <span class="btn-dot"></span>
+          <span id="speedLabel">慢速 0.78x</span>
+        </button>
+        <div class="progress-chip" title="已掌握卡片進度">
+          <span id="masteredCount">0</span>/<span id="totalCardsCount">0</span> 已掌握
+        </div>
+      </div>
+    </div>
+    <div class="mastery-bar-track" aria-hidden="true">
+      <div id="masteryBarFill" class="mastery-bar-fill"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-row">
+            <span class="eyebrow">專為繁體中文母語者設計</span>
+            <span class="audio-ready-badge" id="audioEngineBadge">🎙️ 韓語真人語音已就緒</span>
+          </div>
+          <h1>
+            就像「安牛＝安寧」<br />
+            用你已經會的中文，<br />
+            <span class="highlight-text">光速解鎖韓文</span>
+          </h1>
+          <p class="hero-lead">
+            韓文不是難背的神秘符號，而是像<strong>注音一樣的方塊拼音</strong>；而且超過 <strong>60% 的韓文詞彙來自漢字</strong>。點任何卡片都能聽<strong>清晰韓語母語發音</strong>，順著這 6 步，先看懂字母邏輯，再用中文漢字規律批量記住單字。
+          </p>
+          <div class="hero-actions">
+            <a href="#stage-1" class="btn btn-primary">
+              <span>開始第 1 步：3 分鐘破冰</span>
+              <span class="btn-arrow">→</span>
+            </a>
+            <button id="heroSequenceBtn" class="btn btn-glass" type="button">
+              <span>🔊 聽「安寧 → 안녕」逐字示範</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-showcase">
+          <div class="showcase-card">
+            <div class="showcase-top">
+              <span class="badge badge-celadon">中文母語者的超級外掛</span>
+              <button class="speak-chip" type="button" data-speak="안녕하세요" data-label="安寧嗎 / 你好">
+                <span class="sp-icon">🔊</span> 聽整句 안녕하세요
+              </button>
+            </div>
+
+            <div class="syllable-stage">
+              <button class="hero-tile" id="heroTile1" type="button" data-speak="안" data-label="안 ＝ 安 (an)">
+                <span class="tile-sound-dot">🔊</span>
+                <span class="kr-hero">안</span>
+                <span class="hanja-pill">安</span>
+                <span class="tile-parts">ㅇ + ㅏ + ㄴ</span>
+                <span class="tile-zh">an（安）</span>
+              </button>
+
+              <div class="tile-connector" aria-hidden="true">+</div>
+
+              <button class="hero-tile" id="heroTile2" type="button" data-speak="녕" data-label="녕 ＝ 寧 (nyeong)">
+                <span class="tile-sound-dot">🔊</span>
+                <span class="kr-hero">녕</span>
+                <span class="hanja-pill">寧</span>
+                <span class="tile-parts">ㄴ + ㅕ + ㅇ</span>
+                <span class="tile-zh">nyeong（妞 / 寧）</span>
+              </button>
+            </div>
+
+            <p class="showcase-note">
+              點擊上方任一字聽發音！看得懂拼音方塊，耳朵立刻就能聽見藏在裡面的中文「<strong>安寧</strong>」。
+            </p>
+
+            <div class="roadmap-strip">
+              <a href="#stage-1" class="rm-chip"><b>01</b> 方塊結構</a>
+              <a href="#stage-2" class="rm-chip"><b>02</b> 方向母音</a>
+              <a href="#stage-3" class="rm-chip"><b>03</b> 象形子音</a>
+              <a href="#stage-4" class="rm-chip"><b>04</b> 積木拼字</a>
+              <a href="#stage-5" class="rm-chip"><b>05</b> 漢字爆記</a>
+              <a href="#stage-6" class="rm-chip"><b>06</b> 聽力測驗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 1: Icebreaker -->
+    <section id="stage-1" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="step-tag">STEP 01 · 觀念破冰</span>
+          <h2>先別急著背！30 秒看懂韓文的「樂高方塊」結構</h2>
+          <p class="section-desc">
+            韓文每個字都由<strong>「子音（聲母）＋母音（韻母）＋（可選）收尾音」</strong>組裝成一個方塊，就像把中文注音「ㄏ + ㄢ = 漢」排進同一個田字格。點下面大字直接聽發音！
+          </p>
+        </div>
+
+        <div class="concept-grid">
+          <article class="concept-card">
+            <div class="concept-visual">
+              <div class="block-diagram lr">
+                <span class="part-c">子音</span>
+                <span class="part-v">母音</span>
+              </div>
+              <span class="arrow-sym">→</span>
+              <button class="example-glyph" type="button" data-speak="가" data-label="가 (ga)">
+                <span>가</span>
+                <small>🔊 ga</small>
+              </button>
+            </div>
+            <h3>① 左右結構（站立母音）</h3>
+            <p>直直站立的母音（ㅏ ㅓ ㅣ ㅑ ㅕ），一律排在子音的<strong>右邊</strong>。</p>
+            <div class="formula-box">
+              <span class="c-tag">ㄱ ㄍ</span> + <span class="v-tag">ㅏ ㄚ</span> = <strong>가 (ga)</strong>
+            </div>
+          </article>
+
+          <article class="concept-card">
+            <div class="concept-visual">
+              <div class="block-diagram tb">
+                <span class="part-c">子音</span>
+                <span class="part-v">母音</span>
+              </div>
+              <span class="arrow-sym">→</span>
+              <button class="example-glyph" type="button" data-speak="고" data-label="고 (go)">
+                <span>고</span>
+                <small>🔊 go</small>
+              </button>
+            </div>
+            <h3>② 上下結構（躺平母音）</h3>
+            <p>橫著躺平的母音（ㅗ ㅜ ㅡ ㅛ ㅠ），一律排在子音的<strong>下面</strong>。</p>
+            <div class="formula-box">
+              <span class="c-tag">ㄱ ㄍ</span> + <span class="v-tag">ㅗ ㄛ</span> = <strong>고 (go)</strong>
+            </div>
+          </article>
+
+          <article class="concept-card">
+            <div class="concept-visual">
+              <div class="block-diagram lrb">
+                <span class="part-c">子</span>
+                <span class="part-v">母</span>
+                <span class="part-f">收尾音底座</span>
+              </div>
+              <span class="arrow-sym">→</span>
+              <button class="example-glyph" type="button" data-speak="한" data-label="한 ＝ 韓 (han)">
+                <span>한</span>
+                <small>🔊 韓</small>
+              </button>
+            </div>
+            <h3>③ 加上底座（收尾音 받침）</h3>
+            <p>需要鼻音（-n / -ng / -m）或短促煞車音時，在最下方墊一個子音當底座。</p>
+            <div class="formula-box">
+              <span class="c-tag">ㅎ ㄏ</span> + <span class="v-tag">ㅏ ㄚ</span> + <span class="f-tag">ㄴ ㄣ</span> = <strong>한 (韓)</strong>
+            </div>
+          </article>
+        </div>
+
+        <div class="aha-banner">
+          <div class="aha-badge">💡 關鍵觀念</div>
+          <div class="aha-content">
+            <strong>圓圈「ㅇ」在開頭是靜音佔位符，在最下面才是後鼻音「ㄥ (-ng)」！</strong>
+            <p>母音不能單獨站著，所以像 <button class="inline-speak" type="button" data-speak="아" data-label="아 (阿)">🔊 아 (阿)</button>、<button class="inline-speak" type="button" data-speak="안" data-label="안 (安)">🔊 안 (安)</button> 前面都要擺一個不發音的 <strong>ㅇ</strong>；但當 <strong>ㅇ</strong> 落到最下方當底座，就會發出中文後鼻音 <strong>-ng（ㄥ）</strong>，例如 <button class="inline-speak" type="button" data-speak="녕" data-label="녕 (寧)">🔊 녕 (寧)</button>。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 2: Vowels -->
+    <section id="stage-2" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="step-tag">STEP 02 · 母音圖解</span>
+          <h2>用「方向羅盤」一次學會 10 個基礎母音</h2>
+          <p class="section-desc">
+            別照字典順序死背！先記<strong> 6 個方向核心音</strong>（<strong>右阿左喔、上歐下烏、平額直伊</strong>），再套用「<strong>多加一筆短線 → 前面加 y (伊)</strong>」，立刻解鎖 10 個母音！點擊卡片就能聽真人發音。
+          </p>
+        </div>
+
+        <div class="vowel-compass">
+          <div class="compass-header">
+            <span>🧭 6 大母音方向口訣（點擊直接聽）</span>
+            <button id="playAllBasicVowels" class="speak-chip" type="button">🔊 連續朗讀 6 母音</button>
+          </div>
+          <div class="compass-grid">
+            <button class="compass-item" type="button" data-speak="아" data-label="ㅏ 阿 (朝右)">
+              <span class="dir-arrow">→</span><strong>ㅏ</strong><span>右・阿 a</span>
+            </button>
+            <button class="compass-item" type="button" data-speak="어" data-label="ㅓ 喔 (朝左)">
+              <span class="dir-arrow">←</span><strong>ㅓ</strong><span>左・喔 eo</span>
+            </button>
+            <button class="compass-item" type="button" data-speak="오" data-label="ㅗ 歐 (朝上)">
+              <span class="dir-arrow">↑</span><strong>ㅗ</strong><span>上・歐 o</span>
+            </button>
+            <button class="compass-item" type="button" data-speak="우" data-label="ㅜ 烏 (朝下)">
+              <span class="dir-arrow">↓</span><strong>ㅜ</strong><span>下・烏 u</span>
+            </button>
+            <button class="compass-item" type="button" data-speak="으" data-label="ㅡ 額 (躺平)">
+              <span class="dir-arrow">─</span><strong>ㅡ</strong><span>平・額 eu</span>
+            </button>
+            <button class="compass-item" type="button" data-speak="이" data-label="ㅣ 伊 (站直)">
+              <span class="dir-arrow">│</span><strong>ㅣ</strong><span>直・伊 i</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="subsection-header">
+          <h3>核心 6 母音（必背地基）</h3>
+          <span class="hint-text">點卡片聽單音 · 點下方例詞聽單字 · 按 ✓ 記進度</span>
+        </div>
+        <div id="basicVowelsGrid" class="letter-grid"></div>
+
+        <div class="subsection-header">
+          <h3>加一筆變 y-（4 個衍生母音）</h3>
+          <span class="hint-text">原來發音前面滑進「伊 (y-)」就對了！</span>
+        </div>
+        <div id="yVowelsGrid" class="letter-grid"></div>
+
+        <details class="expand-panel">
+          <summary>進階補充：11 個複合母音（兩個基礎母音連讀，不用硬背）</summary>
+          <div class="expand-body">
+            <p class="mini-desc">複合母音只是把兩個基礎母音快速滑在一起（例如 ㅗ 歐 + ㅏ 阿 = ㅘ 哇）。點擊卡片聽聽看就知道多直覺！</p>
+            <div id="compoundVowelsGrid" class="letter-grid compact-grid"></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Stage 3: Consonants -->
+    <section id="stage-3" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="step-tag">STEP 03 · 子音分組</span>
+          <h2>用「象形＋注音家族」記住 14 個基礎子音</h2>
+          <p class="section-desc">
+            世宗大王造韓文子音時，是直接畫出「發音時的嘴唇與舌頭形狀」！而且只要<strong>多加一筆橫線，就變送氣音</strong>（就像注音 ㄍ→ㄎ、ㄉ→ㄊ、ㄅ→ㄆ、ㄗ→ㄘ）。按部位分組聽，超快入腦！
+          </p>
+        </div>
+
+        <div class="family-filter" id="consonantFilter" role="tablist" aria-label="子音分組篩選">
+          <button class="filter-chip active" data-group="all" type="button">全部 14 個</button>
+          <button class="filter-chip" data-group="throat" type="button">喉音 · ㅇ ㅎ</button>
+          <button class="filter-chip" data-group="tongue" type="button">舌尖音 · ㄴ ㄷ ㅌ ㄹ</button>
+          <button class="filter-chip" data-group="lip" type="button">雙唇音 · ㅁ ㅂ ㅍ</button>
+          <button class="filter-chip" data-group="velar" type="button">舌根音 · ㄱ ㅋ</button>
+          <button class="filter-chip" data-group="tooth" type="button">齒音 · ㅅ ㅈ ㅊ</button>
+        </div>
+
+        <div id="consonantsGrid" class="letter-grid"></div>
+
+        <details class="expand-panel">
+          <summary>進階補充：5 個「雙胞胎緊音」（ㄲ ㄸ ㅃ ㅆ ㅉ）怎麼發？</summary>
+          <div class="expand-body">
+            <p class="mini-desc">把子音寫兩次就是緊音。秘訣：<strong>不要吐氣，把氣憋在喉嚨瞬間清脆彈出來</strong>！點擊聽聽看和一般子音的差別。</p>
+            <div id="doubleConsonantsGrid" class="letter-grid compact-grid"></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Stage 4: Syllable Composer & Batchim -->
+    <section id="stage-4" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="step-tag">STEP 04 · 動手拼字與收尾音</span>
+          <h2>韓文積木拼字工坊 ＋ 7 大收尾音秒懂表</h2>
+          <p class="section-desc">
+            學完單個字母，動手組裝最能打通任督二脈！點選子音、母音和收尾音，即時看到它的方塊結構、聽發音、看漢字對照，一次把「收尾音（받침）」也吃透。
+          </p>
+        </div>
+
+        <div class="composer-shell">
+          <div class="composer-controls">
+            <div class="picker-group">
+              <div class="picker-label"><span class="dot-c"></span> 1. 選聲母（初聲子音）</div>
+              <div id="pickerInitial" class="picker-grid"></div>
+            </div>
+            <div class="picker-group">
+              <div class="picker-label"><span class="dot-v"></span> 2. 選韻母（中聲母音）</div>
+              <div id="pickerVowel" class="picker-grid"></div>
+            </div>
+            <div class="picker-group">
+              <div class="picker-label"><span class="dot-f"></span> 3. 選底座（收尾音，可選「無」）</div>
+              <div id="pickerFinal" class="picker-grid"></div>
+            </div>
+          </div>
+
+          <div class="composer-stage">
+            <div class="preset-bar">
+              <span class="preset-label">漢字試拼：</span>
+              <button type="button" class="preset-btn" data-preset="한">한 韓</button>
+              <button type="button" class="preset-btn" data-preset="안">안 安</button>
+              <button type="button" class="preset-btn" data-preset="녕">녕 寧</button>
+              <button type="button" class="preset-btn" data-preset="국">국 國</button>
+              <button type="button" class="preset-btn" data-preset="심">심 心</button>
+              <button type="button" class="preset-btn" data-preset="학">학 學</button>
+            </div>
+
+            <div class="composed-card">
+              <div class="composed-visual-row">
+                <div id="liveBlueprint" class="live-blueprint" aria-label="方塊結構示意"></div>
+                <button id="composedCharBtn" class="composed-char-btn" type="button" title="點擊聽發音">
+                  <span id="composedChar" class="composed-char">한</span>
+                  <span class="tap-hint">🔊 點字聽發音</span>
+                </button>
+              </div>
+
+              <div id="composedFormula" class="composed-formula">ㅎ + ㅏ + ㄴ</div>
+
+              <div class="composed-readings">
+                <div class="reading-pill">
+                  <small>注音／中文近似</small>
+                  <strong id="composedZh">ㄏㄚ + ㄣ</strong>
+                </div>
+                <div class="reading-pill">
+                  <small>羅馬拼音</small>
+                  <strong id="composedRom">han</strong>
+                </div>
+              </div>
+
+              <div id="composedHanjaNote" class="hanja-match-note">✨ 漢字線索：韓、漢、寒、限</div>
+
+              <div class="composer-actions">
+                <button id="speakComposed" class="btn btn-primary" type="button">🔊 聽這個字的發音</button>
+                <div class="composer-sub-actions">
+                  <button id="speakSlowThenFast" class="btn btn-secondary" type="button">🐢 慢速 → 正常連聽</button>
+                  <button id="randomComposed" class="btn btn-secondary" type="button">🎲 隨機拼字</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="batchim-section">
+          <div class="subsection-header">
+            <h3>收尾音（받침）其實只有 7 種聲音！</h3>
+            <span class="hint-text">點擊卡片內的每個韓文字都能單獨聽收尾發音</span>
+          </div>
+          <p class="mini-desc">寫法看起來很多，但放到底座只會發出這 7 種收尾。如果你聽得懂一點台語、客語或粵語的「入聲短促音」，這一關直接秒懂！</p>
+          <div id="batchimGrid" class="batchim-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 5: Chinese-to-Korean Superpower -->
+    <section id="stage-5" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="step-tag">STEP 05 · 核心外掛：用中文記韓文</span>
+          <h2>雙軌記憶法：漢字詞舉一反三 ＋ 純韓文中文諧音</h2>
+          <p class="section-desc">
+            學會拼讀後，立刻啟動中文母語者的超級外掛！<strong>① 漢字詞（佔 60%+）</strong>用 4 條轉音規律批量記住，還能<strong>逐字點聽每個漢字對應音</strong>；<strong>② 純韓文口語</strong>先用趣味中文諧音開口，再聽真人語音校準。
+          </p>
+        </div>
+
+        <!-- Sound Correspondence Rules -->
+        <div class="rules-showcase">
+          <div class="rules-header">
+            <h3>🔑 4 條「中文 → 韓文」神準轉音公式</h3>
+            <span>點擊下方任一詞彙按鈕，直接用耳朵驗證這 4 條規律！</span>
+          </div>
+          <div class="rules-grid">
+            <div class="rule-card">
+              <div class="rule-top">
+                <span class="rule-zh">中文 -n (ㄢ/ㄣ)</span>
+                <span class="rule-arrow">→</span>
+                <span class="rule-kr">韓文收尾 ㄴ</span>
+              </div>
+              <p>國語前鼻音 <strong>-n</strong> 結尾的漢字，韓文幾乎都穩穩墊 <strong>ㄴ</strong>。</p>
+              <div class="rule-examples">
+                <button type="button" data-speak="안" data-label="안 ＝ 安">🔊 安 안</button>
+                <button type="button" data-speak="한" data-label="한 ＝ 韓">🔊 韓 한</button>
+                <button type="button" data-speak="산" data-label="산 ＝ 山">🔊 山 산</button>
+                <button type="button" data-speak="시간" data-label="시간 ＝ 時間">🔊 時間 시간</button>
+              </div>
+            </div>
+
+            <div class="rule-card">
+              <div class="rule-top">
+                <span class="rule-zh">中文 -ng (ㄤ/ㄥ)</span>
+                <span class="rule-arrow">→</span>
+                <span class="rule-kr">韓文收尾 ㅇ</span>
+              </div>
+              <p>國語後鼻音 <strong>-ng</strong> 結尾的漢字，在韓文對應底座 <strong>ㅇ</strong>。</p>
+              <div class="rule-examples">
+                <button type="button" data-speak="녕" data-label="녕 ＝ 寧">🔊 寧 녕</button>
+                <button type="button" data-speak="중" data-label="중 ＝ 中">🔊 中 중</button>
+                <button type="button" data-speak="공항" data-label="공항 ＝ 空港(機場)">🔊 空港 공항</button>
+                <button type="button" data-speak="운동" data-label="운동 ＝ 運動">🔊 運動 운동</button>
+              </div>
+            </div>
+
+            <div class="rule-card">
+              <div class="rule-top">
+                <span class="rule-zh">古代閉口音 (台語 -m)</span>
+                <span class="rule-arrow">→</span>
+                <span class="rule-kr">韓文收尾 ㅁ</span>
+              </div>
+              <p>「心、感、音、三、店」保留閉雙唇尾音，一律墊 <strong>ㅁ (-m)</strong>！</p>
+              <div class="rule-examples">
+                <button type="button" data-speak="감사" data-label="감사 ＝ 感謝">🔊 感謝 감사</button>
+                <button type="button" data-speak="심장" data-label="심장 ＝ 心臟">🔊 心臟 심장</button>
+                <button type="button" data-speak="음악" data-label="음악 ＝ 音樂">🔊 音樂 음악</button>
+                <button type="button" data-speak="감기" data-label="감기 ＝ 感氣(感冒)">🔊 感冒 감기</button>
+              </div>
+            </div>
+
+            <div class="rule-card">
+              <div class="rule-top">
+                <span class="rule-zh">短促入聲字 (台語 -k/-t/-p)</span>
+                <span class="rule-arrow">→</span>
+                <span class="rule-kr">韓文 ㄱ / ㄹ / ㅂ</span>
+              </div>
+              <p>「國、學、約、日、鐵、十」等短促入聲字，韓文分別墊 <strong>ㄱ、ㄹ、ㅂ</strong>！</p>
+              <div class="rule-examples">
+                <button type="button" data-speak="한국" data-label="한국 ＝ 韓國">🔊 韓國 한국</button>
+                <button type="button" data-speak="약속" data-label="약속 ＝ 約束(約定)">🔊 約束 약속</button>
+                <button type="button" data-speak="지하철" data-label="지하철 ＝ 地下鐵">🔊 地下鐵 지하철</button>
+                <button type="button" data-speak="학생" data-label="학생 ＝ 學生">🔊 學生 학생</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode Tabs + Self-Test Mask Toggle -->
+        <div class="bridge-bar">
+          <div class="bridge-tabs" role="tablist">
+            <button class="bridge-tab active" data-tab="hanja" type="button">🏛️ 漢字詞直譯庫 (36)</button>
+            <button class="bridge-tab" data-tab="roots" type="button">🌳 一字解鎖 5 詞</button>
+            <button class="bridge-tab" data-tab="mnemonic" type="button">⚡ 純韓文諧音速記 (16)</button>
+          </div>
+
+          <label class="mask-toggle" title="開啟後會先遮住中文答案，方便自己邊聽邊考自己">
+            <input type="checkbox" id="selfTestMask" />
+            <span class="toggle-track"></span>
+            <span class="toggle-label">🙈 遮住中文自測</span>
+          </label>
+        </div>
+
+        <!-- Tab 1: Hanja Words -->
+        <div id="tab-hanja" class="tab-panel active">
+          <div class="toolbar">
+            <div class="category-pills" id="hanjaCatFilter"></div>
+            <input type="search" id="hanjaSearch" class="search-input" placeholder="搜尋中文、漢字或韓文（例：安寧、醫院、外帶…）" />
+          </div>
+          <div id="hanjaWordGrid" class="word-grid"></div>
+        </div>
+
+        <!-- Tab 2: Hanja Root Tree -->
+        <div id="tab-roots" class="tab-panel">
+          <p class="mini-desc">點選下方任一個「核心漢字」，只要記住它的一個韓文讀音，就能直接連串聽懂 5 個超高頻生活單字！</p>
+          <div id="rootSelector" class="root-selector"></div>
+          <div id="rootDisplay" class="root-display"></div>
+        </div>
+
+        <!-- Tab 3: Mnemonic Native Korean -->
+        <div id="tab-mnemonic" class="tab-panel">
+          <div class="mnemonic-notice">
+            <strong>📌 諧音使用心法：</strong>純韓文沒有對應漢字，初期先用「中文諧音」幫大腦快速建立鉤子、勇敢開口；接著點卡片上的 <strong>🔊 發音按鈕</strong>多跟讀 3 遍，口音自然就會道地！
+          </div>
+          <div id="mnemonicWordGrid" class="word-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 6: Interactive Quiz -->
+    <section id="stage-6" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="step-tag">STEP 06 · 實戰驗收</span>
+          <h2>來測驗看看！你已經聽得懂多少韓文了？</h2>
+          <p class="section-desc">
+            三種互動測驗任你挑戰：特別推薦先試試「<strong>看韓文猜中文詞</strong>」，感受一下剛學會字母＋漢字規律就能「裸猜韓文」的超高成就感！
+          </p>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-modes">
+            <button class="quiz-mode-btn active" data-mode="hanja-guess" type="button">🧠 看韓文猜中文詞</button>
+            <button class="quiz-mode-btn" data-mode="listen-letter" type="button">🎧 聽發音選字母</button>
+            <button class="quiz-mode-btn" data-mode="mnemonic-match" type="button">💬 實用口語速配</button>
+          </div>
+
+          <div class="quiz-progress-wrap">
+            <div class="quiz-meta">
+              <span id="quizProgress">第 1 / 6 題</span>
+              <span id="quizStreak" class="streak-badge"></span>
+              <span id="quizScore">得分：0</span>
+            </div>
+            <div class="quiz-bar-track">
+              <div id="quizBarFill" class="quiz-bar-fill"></div>
+            </div>
+          </div>
+
+          <div id="quizStage" class="quiz-stage"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Live Audio Dock -->
+  <aside id="audioDock" class="audio-dock" aria-live="polite">
+    <div class="dock-wave" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="dock-info">
+      <strong id="dockKr">안녕하세요</strong>
+      <small id="dockLabel">點擊任何韓文卡片開始聽發音</small>
+    </div>
+    <div class="dock-actions">
+      <button id="dockReplay" class="dock-btn" type="button" title="重播剛剛的發音">↻</button>
+      <button id="dockSpeed" class="dock-btn dock-speed-btn" type="button" title="切換慢速/正常">0.78x</button>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>韓文漢字橋</strong> · 專為中文母語者設計的韓文互動學習站
+      </div>
+      <div class="footer-note">
+        內建 240+ 支韓語母語人聲（Yuna `ko-KR`）MP3 音檔，離線也能清晰朗讀；學習進度自動儲存在本機瀏覽器。
+      </div>
+    </div>
+  </footer>
+
+  <script src="audio-manifest.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
